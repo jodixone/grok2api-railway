@@ -1,30 +1,37 @@
 [grok]
-api_key = "sk-REPLACE_ME"
+api_key = ""
 proxy_url = ""
+proxy_urls = []
+proxy_pool_url = ""
+proxy_pool_interval = 300
 cache_proxy_url = ""
 cf_clearance = ""
 x_statsig_id = ""
-filtered_tags = "xaiartifact,xai:tool_usage_card,grok:render"
+dynamic_statsig = true
+filtered_tags = "xaiartifact,xai:tool_usage_card"
+show_thinking = true
+temporary = false
+max_upload_concurrency = 20
+max_request_concurrency = 100
+stream_first_response_timeout = 30
 stream_chunk_timeout = 120
 stream_total_timeout = 600
-stream_first_response_timeout = 30
-temporary = true
-show_thinking = true
-dynamic_statsig = true
-proxy_pool_url = ""
-proxy_pool_interval = 300
-retry_status_codes = [401, 429]
-# curl_cffi 偶发 TLS 握手错误（curl:35 / OPENSSL_internal 等）最大重试次数
-max_tls_retries = 2
+retry_status_codes = [ 401, 429,]
 
 [global]
-base_url = "http://127.0.0.1:8001"
+base_url = "http://localhost:8000"
 log_level = "INFO"
 image_mode = "url"
 admin_password = "admin"
 admin_username = "admin"
 image_cache_max_size_mb = 512
 video_cache_max_size_mb = 1024
+max_upload_concurrency = 20
+max_request_concurrency = 50
+batch_save_interval = 1.0
+batch_save_threshold = 10
+log_max_count = 10000
 token_refresh_interval = 3600
 token_refresh_scope = "expired"
 token_zero_expire_threshold = 3
+assumed_chat_quota_per_token = 80

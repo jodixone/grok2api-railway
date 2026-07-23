@@ -50,14 +50,26 @@ async def lifespan(app: FastAPI):
     3. 关闭核心服务
     """
     # --- 启动过程 ---
-    # 0. Ensure data directory and token file exist
+    # 0. Ensure data directory and config files exist
     import json as _json
+    import shutil as _shutil
     data_dir = Path("data")
     data_dir.mkdir(parents=True, exist_ok=True)
     token_file = data_dir / "token.json"
     if not token_file.exists():
         token_file.write_text(_json.dumps({"ssoNormal": {}, "ssoSuper": {}}), encoding="utf-8")
         logger.info("[Init] Created empty token.json")
+    setting_file = data_dir / "setting.toml"
+    if not setting_file.exists():
+        example = data_dir / "setting.example.toml"
+        if example.exists():
+            _shutil.copy2(example, setting_file)
+            logger.info("[Init] Copied setting.toml from example")
+        else:
+            setting_file.write_text("[grok]
+[global]
+", encoding="utf-8")
+            logger.info("[Init] Created minimal setting.toml")
     
     # 1. 初始化核心服务
     await storage_manager.init()
